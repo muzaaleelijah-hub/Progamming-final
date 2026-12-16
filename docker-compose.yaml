@@ -1,0 +1,32 @@
+services:
+  influxdb:
+    image: influxdb:2.7
+    container_name: marker_influxdb
+    ports:
+      - "8087:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminpassword
+      - DOCKER_INFLUXDB_INIT_ORG=srh_mechatronics
+      - DOCKER_INFLUXDB_INIT_BUCKET=marker_line
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=marker-secret-token-123
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: marker_grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - influxdb
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  influxdb_data:
+  grafana_data:
