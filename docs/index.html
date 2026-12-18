@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="An industrial IoT simulation for an ink marker production line, with a Flask HMI, InfluxDB telemetry, and Grafana monitoring."
+    >
+    <title>Inkline — Production Line Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Inkline home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span>INKLINE<span class="brand-period">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#process">The process</a>
+        <a href="#architecture">Technology</a>
+        <a href="#run">Run locally</a>
+      </nav>
+      <a
+        class="nav-link"
+        href="https://github.com/muzaaleelijah-hub/Progamming-final"
+        target="_blank"
+        rel="noreferrer"
+      >View source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> INDUSTRIAL IOT · SIMULATION</p>
+          <h1>A clearer view<br>of the production line.</h1>
+          <p class="hero-intro">
+            A simulated ink marker assembly line that turns production activity
+            into useful, time-stamped telemetry.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#run">Run the project <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#architecture">Explore the system <span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-rule"></span>
+            <span>Flask HMI <b>→</b> InfluxDB <b>→</b> Grafana</span>
+          </div>
+        </div>
+
+        <div class="preview-wrap" aria-label="Illustration of the production line dashboard">
+          <div class="preview-topline">
+            <span>LINE 01 <span class="preview-divider">/</span> INK MARKER</span>
+            <span class="live-label"><span class="status-dot"></span> SIMULATED</span>
+          </div>
+          <div class="preview-card">
+            <div class="preview-heading">
+              <div>
+                <p class="micro-label">PRODUCTION OVERVIEW</p>
+                <h2>Assembly line</h2>
+              </div>
+              <span class="preview-icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="line-visual" aria-hidden="true">
+              <span class="line-track"></span>
+              <span class="line-node node-one"><i>01</i></span>
+              <span class="line-node node-two"><i>02</i></span>
+              <span class="line-node node-three"><i>03</i></span>
+              <span class="line-node node-four"><i>04</i></span>
+            </div>
+            <div class="stage-labels" aria-hidden="true">
+              <span>Fill</span><span>Assemble</span><span>Seal</span><span>Inspect</span>
+            </div>
+            <div class="preview-stats">
+              <div><span>OUTPUT</span><strong>Live</strong></div>
+              <div><span>QUALITY</span><strong>Tracked</strong></div>
+              <div><span>TELEMETRY</span><strong>Time-stamped</strong></div>
+            </div>
+          </div>
+          <p class="preview-caption">A lightweight simulation built to make the process observable.</p>
+        </div>
+      </section>
+
+      <section class="overview section-shell" aria-label="Project overview">
+        <div class="overview-label">
+          <span class="section-number">01</span>
+          <span>PROJECT OVERVIEW</span>
+        </div>
+        <p class="overview-copy">
+          The project models a marker manufacturing line, provides controls through
+          a browser-based HMI, and records production metrics for monitoring and
+          analysis.
+        </p>
+        <div class="overview-aside">
+          <span class="aside-mark" aria-hidden="true">↳</span>
+          <p>Built as a practical demonstration of Python, time-series data, and industrial dashboards.</p>
+        </div>
+      </section>
+
+      <section class="process section-shell" id="process">
+        <div class="section-heading">
+          <div class="overview-label">
+            <span class="section-number">02</span>
+            <span>INSIDE THE SIMULATION</span>
+          </div>
+          <h2>Four stages.<br><span>One connected line.</span></h2>
+          <p>Each cycle models the checks a marker passes through before it is counted as good or rejected.</p>
+        </div>
+        <div class="process-list">
+          <article class="process-item">
+            <span class="process-index">01</span>
+            <div><h3>Ink filling</h3><p>Checks the reservoir fill volume and seal.</p></div>
+            <span class="process-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="process-item">
+            <span class="process-index">02</span>
+            <div><h3>Tip &amp; body assembly</h3><p>Simulates tip alignment and component quality.</p></div>
+            <span class="process-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="process-item">
+            <span class="process-index">03</span>
+            <div><h3>Cap sealing</h3><p>Checks seating force to flag loose or cracked caps.</p></div>
+            <span class="process-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="process-item">
+            <span class="process-index">04</span>
+            <div><h3>Quality check</h3><p>Runs a final functional check before recording the result.</p></div>
+            <span class="process-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="architecture" id="architecture">
+        <div class="section-shell architecture-inner">
+          <div class="architecture-copy">
+            <div class="overview-label">
+              <span class="section-number">03</span>
+              <span>SYSTEM ARCHITECTURE</span>
+            </div>
+            <h2>From the shop floor<br>to the dashboard.</h2>
+            <p>
+              The Flask application simulates the line and writes telemetry to
+              InfluxDB. Grafana connects to that time-series data for monitoring.
+            </p>
+            <a class="text-link" href="https://github.com/muzaaleelijah-hub/Progamming-final" target="_blank" rel="noreferrer">
+              Browse the source code <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="architecture-flow">
+            <article class="system-card">
+              <span class="system-kicker">01 / CONTROL</span>
+              <h3>Flask HMI</h3>
+              <p>Operate the simulated line and view its current state.</p>
+              <span class="system-detail">Python · browser interface</span>
+            </article>
+            <span class="flow-connector" aria-hidden="true">→</span>
+            <article class="system-card system-card-accent">
+              <span class="system-kicker">02 / STORAGE</span>
+              <h3>InfluxDB</h3>
+              <p>Store time-stamped production and temperature metrics.</p>
+              <span class="system-detail">Time-series · production_telemetry</span>
+            </article>
+            <span class="flow-connector" aria-hidden="true">→</span>
+            <article class="system-card">
+              <span class="system-kicker">03 / MONITORING</span>
+              <h3>Grafana</h3>
+              <p>Connect dashboards to the production time series.</p>
+              <span class="system-detail">Visualization · dashboards</span>
+            </article>
+          </div>
+          <div class="telemetry-strip">
+            <span>TELEMETRY FIELDS</span>
+            <code>state_code</code>
+            <code>total_produced</code>
+            <code>good_parts</code>
+            <code>defective_parts</code>
+            <code>temperature</code>
+            <span class="telemetry-tag">tag: line</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="run section-shell" id="run">
+        <div class="run-intro">
+          <div class="overview-label">
+            <span class="section-number">04</span>
+            <span>GET STARTED</span>
+          </div>
+          <h2>Run it on<br>your machine.</h2>
+          <p>
+            GitHub Pages hosts this project overview. The Flask HMI and its
+            services run separately on your computer.
+          </p>
+        </div>
+        <div class="run-steps">
+          <div class="run-step">
+            <span>01</span>
+            <div><h3>Start the data services</h3><pre><code>docker compose up -d</code></pre></div>
+          </div>
+          <div class="run-step">
+            <span>02</span>
+            <div><h3>Install the Python packages</h3><pre><code>python -m pip install flask influxdb-client</code></pre></div>
+          </div>
+          <div class="run-step">
+            <span>03</span>
+            <div><h3>Launch the HMI</h3><pre><code>python app.py</code></pre></div>
+          </div>
+          <div class="local-links">
+            <span>LOCAL SERVICES</span>
+            <code>HMI :5000</code>
+            <code>InfluxDB :8087</code>
+            <code>Grafana :3001</code>
+          </div>
+          <p class="run-note">Demo configuration is for local development. Use private credentials and a production server before exposing services publicly.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span>INKLINE<span class="brand-period">.</span></span>
+      </a>
+      <p>Ink marker production line simulation · Advanced Programming</p>
+      <a href="https://github.com/muzaaleelijah-hub/Progamming-final" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+    </footer>
+  </body>
+</html>
